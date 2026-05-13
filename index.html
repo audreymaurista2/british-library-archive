@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero-section">
+    <h1>British Library<br>Arsip Surat Kabar Digital</h1>
+    <p>Sistem pengelolaan dan digitalisasi koleksi surat kabar bersejarah &mdash;<br>metadata, teks, dan akses penelitian dalam satu platform.</p>
+    
+    <div class="hero-buttons">
+        {% if session.get('role') == 'admin' %}
+            <a href="#" class="btn btn-gold">📥 Unggah Edisi Baru</a>
+            <a href="{{ url_for('read_data') }}" class="btn btn-outline">👤 Daftar Peneliti</a>
+            <a href="{{ url_for('tambah_koleksi') }}" class="btn btn-outline">📄 Tambah Surat Kabar</a>
+        {% endif %}
+    </div>
+</div>
+
+
+<div class="content-section" style="text-align: center; padding-bottom: 80px;">
+    <h3 style="margin-bottom: 40px; font-size: 28px; color: #1a1611; border-bottom: none; font-family: 'Georgia', serif;">Akses Cepat</h3>
+    
+    <div class="quick-access">
+        <a href="{{ url_for('surat_kabar') }}" class="access-card">
+            <div class="icon-wrapper">📰</div>
+            <h4>Koleksi Surat Kabar</h4>
+            <p>Lihat direktori koleksi surat kabar bersejarah secara lengkap.</p>
+        </a>
+        
+        <a href="{{ url_for('edisi_arsip') }}" class="access-card">
+            <div class="icon-wrapper">📋</div>
+            <h4>Edisi Arsip</h4>
+            <p>Eksplorasi dokumen dan metadata edisi arsip digital.</p>
+        </a>
+        
+        {% if session.get('role') == 'admin' %}
+        <a href="{{ url_for('read_data') }}" class="access-card">
+            <div class="icon-wrapper">🔬</div>
+            <h4>Kelola Peneliti</h4>
+            <p>Registrasi dan manajemen data peneliti terdaftar.</p>
+        </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

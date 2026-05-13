@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-container">
+    <div class="breadcrumb"><a href="{{ url_for('home') }}">Beranda</a> &rsaquo; Peneliti</div>
+    
+    <div class="page-header">
+        <h1>🔬 Daftar Peneliti</h1>
+        {% if session.get('role') == 'admin' %}
+            <a href="/register" class="btn btn-gold">+ Daftar Peneliti Baru</a>
+        {% endif %}
+    </div>
+
+    <div class="search-container">
+        <input type="text" class="search-input" placeholder="Cari nama, email, institusi...">
+        <button class="search-btn">🔍</button>
+    </div>
+    
+    <!-- TARUH TABEL PENELITIMU DI BAWAH SINI -->
+    ...
+</div>
+{% endblock %}
